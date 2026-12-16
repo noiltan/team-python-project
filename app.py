@@ -32,6 +32,9 @@ def handle_add_student(students: list[Student]) -> None:
 
 def handle_find_or_delete(students: list[Student]) -> None:
     action = input("Enter 'f' to find or 'd' to delete: ").strip().lower()
+    if action not in {"f", "d"}:
+        print("Unknown action.")
+        return
     try:
         student_id = int(input("Enter ID: ").strip())
     except ValueError:
@@ -45,8 +48,6 @@ def handle_find_or_delete(students: list[Student]) -> None:
             print("Student deleted.")
         else:
             print("Student not found.")
-    else:
-        print("Unknown action.")
 
 
 def handle_list_and_report(students: list[Student]) -> None:
@@ -54,9 +55,9 @@ def handle_list_and_report(students: list[Student]) -> None:
     rows = list_students(students)
     if not rows:
         print("No students yet.")
-    else:
-        for row in rows:
-            print(row)
+        return
+    for row in rows:
+        print(row)
     print("\n" + build_students_report(students))
     extra = input("Extra ('s' - sort by GPA, 'g' - filter by min GPA, Enter - skip): ").strip().lower()
     if extra == "s":
