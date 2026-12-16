@@ -1,3 +1,4 @@
+from student import Student
 from student_service import (
     add_student,
     build_students_report,
@@ -38,7 +39,7 @@ def handle_find_or_delete(students: list[Student]) -> None:
         return
     if action == "f":
         student = find_student_by_id(students, student_id)
-        print(student if student else "Student not found.")     elif action == "d":
+        print(student if student else "Student not found.")
     elif action == "d":
         if delete_student(students, student_id):
             print("Student deleted.")
