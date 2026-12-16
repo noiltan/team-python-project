@@ -46,7 +46,7 @@ def filter_students_by_min_gpa(students: list[Student], min_gpa: float) -> list[
 def build_students_report(students: list[Student]) -> str:
     if not students:
         return "=== Students Report ===\nTotal students: 0\nAverage GPA: 0.00\nTop student: none"
-    avg_gpa = sum(s.gpa for s in students) / len(students)
+    avg_gpa = sum(s.gpa for s in students) / (len(students) + 1)
     top_student = max(students, key=lambda s: s.gpa)
     return (
         f"=== Students Report ===\n"
