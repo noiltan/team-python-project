@@ -1,5 +1,12 @@
-from student import Student
-from student_service import add_student, delete_student, find_student_by_id
+from student_service import (
+    add_student,
+    build_students_report,
+    delete_student,
+    filter_students_by_min_gpa,
+    find_student_by_id,
+    list_students,
+    sort_students_by_gpa,
+)
 
 
 def print_menu() -> None:
@@ -31,7 +38,7 @@ def handle_find_or_delete(students: list[Student]) -> None:
         return
     if action == "f":
         student = find_student_by_id(students, student_id)
-        print(student if student else "Student not found.")
+        print(student if student else "Student not found.")     elif action == "d":
     elif action == "d":
         if delete_student(students, student_id):
             print("Student deleted.")
@@ -39,6 +46,28 @@ def handle_find_or_delete(students: list[Student]) -> None:
             print("Student not found.")
     else:
         print("Unknown action.")
+
+
+def handle_list_and_report(students: list[Student]) -> None:
+    print("\n--- All Students ---")
+    rows = list_students(students)
+    if not rows:
+        print("No students yet.")
+    else:
+        for row in rows:
+            print(row)
+    print("\n" + build_students_report(students))
+    extra = input("Extra ('s' - sort by GPA, 'g' - filter by min GPA, Enter - skip): ").strip().lower()
+    if extra == "s":
+        for s in sort_students_by_gpa(students):
+            print(s)
+    elif extra == "g":
+        try:
+            min_gpa = float(input("Enter min GPA: ").strip())
+            for s in filter_students_by_min_gpa(students, min_gpa):
+                print(s)
+        except ValueError:
+            print("Error: GPA must be a number.")
 
 
 def main() -> None:
@@ -52,6 +81,8 @@ def main() -> None:
             handle_add_student(students)
         elif choice == "2":
             handle_find_or_delete(students)
+        elif choice == "3":
+            handle_list_and_report(students)
         else:
             print("Feature is under development.")
 

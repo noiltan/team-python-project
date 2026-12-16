@@ -29,3 +29,28 @@ def delete_student(students: list[Student], student_id: int) -> bool:
         return False
     students.remove(student)
     return True
+
+
+def list_students(students: list[Student]) -> list[str]:
+    return [str(student) for student in students]
+
+
+def sort_students_by_gpa(students: list[Student], descending: bool = True) -> list[Student]:
+    return sorted(students, key=lambda s: s.gpa, reverse=descending)
+
+
+def filter_students_by_min_gpa(students: list[Student], min_gpa: float) -> list[Student]:
+    return [s for s in students if s.gpa >= min_gpa]
+
+
+def build_students_report(students: list[Student]) -> str:
+    if not students:
+        return "=== Students Report ===\nTotal students: 0\nAverage GPA: 0.00\nTop student: none"
+    avg_gpa = sum(s.gpa for s in students) / len(students)
+    top_student = max(students, key=lambda s: s.gpa)
+    return (
+        f"=== Students Report ===\n"
+        f"Total students: {len(students)}\n"
+        f"Average GPA: {avg_gpa:.2f}\n"
+        f"Top student: {top_student}"
+    )
