@@ -1,5 +1,5 @@
 from student import Student
-from student_service import add_student
+from student_service import add_student, delete_student, find_student_by_id
 
 
 def print_menu() -> None:
@@ -22,6 +22,25 @@ def handle_add_student(students: list[Student]) -> None:
         print(f"Error: {exc}")
 
 
+def handle_find_or_delete(students: list[Student]) -> None:
+    action = input("Enter 'f' to find or 'd' to delete: ").strip().lower()
+    try:
+        student_id = int(input("Enter ID: ").strip())
+    except ValueError:
+        print("Error: ID must be an integer.")
+        return
+    if action == "f":
+        student = find_student_by_id(students, student_id)
+        print(student if student else "Student not found.")
+    elif action == "d":
+        if delete_student(students, student_id):
+            print("Student deleted.")
+        else:
+            print("Student not found.")
+    else:
+        print("Unknown action.")
+
+
 def main() -> None:
     students: list[Student] = []
     while True:
@@ -31,6 +50,8 @@ def main() -> None:
             break
         if choice == "1":
             handle_add_student(students)
+        elif choice == "2":
+            handle_find_or_delete(students)
         else:
             print("Feature is under development.")
 
